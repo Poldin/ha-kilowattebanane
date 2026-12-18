@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kilowatt e Banane: la tua fornitura",
+        "description": "Scegli zona di mercato, tipo di cliente e potenza impegnata. Se vuoi, inserisci il codice offerta ARERA per precompilare i parametri del contratto.",
+        "data": {
+          "zone": "Zona di mercato",
+          "cliente": "Tipo di cliente",
+          "potenza_kw": "Potenza impegnata (kW)",
+          "cod_offerta": "Codice offerta ARERA (facoltativo)"
+        }
+      },
+      "tariff": {
+        "title": "Parametri del contratto",
+        "description": "{note} Compila solo i campi del tuo tipo di tariffa: prezzo monorario, prezzi F1/F2/F3 oppure spread. Per una tariffa indicizzata al PUN puoi usare il prezzo zonale oppure un sensore PUN già presente in Home Assistant (es. pun_sensor).",
+        "data": {
+          "tariff_type": "Tipo di tariffa",
+          "price_mono": "Prezzo fisso monorario (€/kWh, prima delle perdite)",
+          "price_f1": "Prezzo fisso F1 (€/kWh)",
+          "price_f2": "Prezzo fisso F2 (€/kWh)",
+          "price_f3": "Prezzo fisso F3 (€/kWh)",
+          "spread": "Spread sul PUN/prezzo zonale (€/kWh)",
+          "fixed_fee_eur_year": "Quota fissa del venditore (€/anno)",
+          "vendor_disp_eur_kwh": "Dispacciamento del venditore (€/kWh, 0 = usa ARERA)",
+          "pun_entity_id": "Sensore PUN esterno (solo per 'Variabile con sensore PUN')",
+          "include_accisa": "Includi accise",
+          "include_iva": "Includi IVA",
+          "pun_coefficiente": "Coefficiente PUN (di solito 1)",
+          "quota_potenza_eur_kw_year": "Quota potenza del venditore (€/kW/anno, di solito 0)"
+        }
+      }
+    },
+    "error": {
+      "invalid_cod_offerta": "Codice offerta non valido",
+      "required_price_mono": "Inserisci il prezzo fisso monorario",
+      "required_fasce": "Inserisci i prezzi F1, F2 e F3",
+      "required_pun_entity": "Scegli il sensore PUN esterno"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kilowatt e Banane: modifica parametri",
+        "description": "Modifica zona, cliente, potenza o i parametri del contratto.",
+        "data": {
+          "zone": "Zona di mercato",
+          "cliente": "Tipo di cliente",
+          "potenza_kw": "Potenza impegnata (kW)",
+          "tariff_type": "Tipo di tariffa",
+          "price_mono": "Prezzo fisso monorario (€/kWh, prima delle perdite)",
+          "price_f1": "Prezzo fisso F1 (€/kWh)",
+          "price_f2": "Prezzo fisso F2 (€/kWh)",
+          "price_f3": "Prezzo fisso F3 (€/kWh)",
+          "spread": "Spread sul PUN/prezzo zonale (€/kWh)",
+          "fixed_fee_eur_year": "Quota fissa del venditore (€/anno)",
+          "vendor_disp_eur_kwh": "Dispacciamento del venditore (€/kWh, 0 = usa ARERA)",
+          "pun_entity_id": "Sensore PUN esterno (solo per 'Variabile con sensore PUN')",
+          "include_accisa": "Includi accise",
+          "include_iva": "Includi IVA",
+          "pun_coefficiente": "Coefficiente PUN (di solito 1)",
+          "quota_potenza_eur_kw_year": "Quota potenza del venditore (€/kW/anno, di solito 0)"
+        }
+      }
+    },
+    "error": {
+      "required_price_mono": "Inserisci il prezzo fisso monorario",
+      "required_fasce": "Inserisci i prezzi F1, F2 e F3",
+      "required_pun_entity": "Scegli il sensore PUN esterno"
+    }
+  },
+  "selector": {
+    "zone": {
+      "options": {
+        "NORD": "Nord",
+        "CNOR": "Centro-Nord",
+        "CSUD": "Centro-Sud",
+        "SUD": "Sud",
+        "SICI": "Sicilia",
+        "SARD": "Sardegna",
+        "CALA": "Calabria"
+      }
+    },
+    "cliente": {
+      "options": {
+        "domestico_residente": "Domestico residente",
+        "domestico_non_residente": "Domestico non residente"
+      }
+    },
+    "tariff_type": {
+      "options": {
+        "fixed_mono": "Prezzo fisso monorario",
+        "fixed_fasce": "Prezzo fisso a fasce (F1/F2/F3)",
+        "variable_zone": "Variabile: prezzo zonale + spread",
+        "variable_entity": "Variabile: sensore PUN esterno + spread"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "real_kwh_cost": {
+        "name": "Costo reale attuale"
+      },
+      "fixed_cost_monthly": {
+        "name": "Quota fissa mensile"
+      },
+      "arera_dispatching": {
+        "name": "Dispacciamento ARERA"
+      },
+      "arera_regulated_variable": {
+        "name": "Trasporto e oneri ARERA"
+      },
+      "zonal_price": {
+        "name": "Prezzo zonale"
+      },
+      "current_band": {
+        "name": "Fascia attuale"
+      }
+    }
+  }
+}

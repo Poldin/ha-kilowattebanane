@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kilowatt e Banane: your supply",
+        "description": "Choose market zone, customer type and contracted power. Optionally enter the ARERA offer code to prefill the contract parameters.",
+        "data": {
+          "zone": "Market zone",
+          "cliente": "Customer type",
+          "potenza_kw": "Contracted power (kW)",
+          "cod_offerta": "ARERA offer code (optional)"
+        }
+      },
+      "tariff": {
+        "title": "Contract parameters",
+        "description": "{note} Fill only the fields for your tariff type: single price, F1/F2/F3 prices or spread. For a PUN-indexed tariff you can use the zonal price or an existing PUN sensor in Home Assistant (e.g. pun_sensor).",
+        "data": {
+          "tariff_type": "Tariff type",
+          "price_mono": "Fixed single price (€/kWh, before losses)",
+          "price_f1": "Fixed price F1 (€/kWh)",
+          "price_f2": "Fixed price F2 (€/kWh)",
+          "price_f3": "Fixed price F3 (€/kWh)",
+          "spread": "Spread over PUN/zonal price (€/kWh)",
+          "fixed_fee_eur_year": "Vendor fixed fee (€/year)",
+          "vendor_disp_eur_kwh": "Vendor dispatching (€/kWh, 0 = use ARERA)",
+          "pun_entity_id": "External PUN sensor (only for 'Variable with PUN sensor')",
+          "include_accisa": "Include excise duty",
+          "include_iva": "Include VAT",
+          "pun_coefficiente": "PUN coefficient (usually 1)",
+          "quota_potenza_eur_kw_year": "Vendor power fee (€/kW/year, usually 0)"
+        }
+      }
+    },
+    "error": {
+      "invalid_cod_offerta": "Invalid offer code",
+      "required_price_mono": "Enter the fixed single price",
+      "required_fasce": "Enter the F1, F2 and F3 prices",
+      "required_pun_entity": "Choose the external PUN sensor"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kilowatt e Banane: edit parameters",
+        "description": "Edit zone, customer type, power or contract parameters.",
+        "data": {
+          "zone": "Market zone",
+          "cliente": "Customer type",
+          "potenza_kw": "Contracted power (kW)",
+          "tariff_type": "Tariff type",
+          "price_mono": "Fixed single price (€/kWh, before losses)",
+          "price_f1": "Fixed price F1 (€/kWh)",
+          "price_f2": "Fixed price F2 (€/kWh)",
+          "price_f3": "Fixed price F3 (€/kWh)",
+          "spread": "Spread over PUN/zonal price (€/kWh)",
+          "fixed_fee_eur_year": "Vendor fixed fee (€/year)",
+          "vendor_disp_eur_kwh": "Vendor dispatching (€/kWh, 0 = use ARERA)",
+          "pun_entity_id": "External PUN sensor (only for 'Variable with PUN sensor')",
+          "include_accisa": "Include excise duty",
+          "include_iva": "Include VAT",
+          "pun_coefficiente": "PUN coefficient (usually 1)",
+          "quota_potenza_eur_kw_year": "Vendor power fee (€/kW/year, usually 0)"
+        }
+      }
+    },
+    "error": {
+      "required_price_mono": "Enter the fixed single price",
+      "required_fasce": "Enter the F1, F2 and F3 prices",
+      "required_pun_entity": "Choose the external PUN sensor"
+    }
+  },
+  "selector": {
+    "zone": {
+      "options": {
+        "NORD": "North",
+        "CNOR": "Centre-North",
+        "CSUD": "Centre-South",
+        "SUD": "South",
+        "SICI": "Sicily",
+        "SARD": "Sardinia",
+        "CALA": "Calabria"
+      }
+    },
+    "cliente": {
+      "options": {
+        "domestico_residente": "Domestic resident",
+        "domestico_non_residente": "Domestic non-resident"
+      }
+    },
+    "tariff_type": {
+      "options": {
+        "fixed_mono": "Fixed single price",
+        "fixed_fasce": "Fixed price by bands (F1/F2/F3)",
+        "variable_zone": "Variable: zonal price + spread",
+        "variable_entity": "Variable: external PUN sensor + spread"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "real_kwh_cost": {
+        "name": "Current real cost"
+      },
+      "fixed_cost_monthly": {
+        "name": "Monthly fixed cost"
+      },
+      "arera_dispatching": {
+        "name": "ARERA dispatching"
+      },
+      "arera_regulated_variable": {
+        "name": "ARERA network and system charges"
+      },
+      "zonal_price": {
+        "name": "Zonal price"
+      },
+      "current_band": {
+        "name": "Current band"
+      }
+    }
+  }
+}
