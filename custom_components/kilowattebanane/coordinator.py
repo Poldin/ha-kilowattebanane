@@ -26,7 +26,7 @@ class KwbCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             name=DOMAIN,
             update_interval=timedelta(minutes=UPDATE_INTERVAL_MINUTES),
         )
-        self.params = {"zone": zone, "cliente": cliente, "potenza_kw": str(potenza_kw)}
+        self.params = {"zone": zone.upper(), "cliente": cliente, "potenza_kw": str(potenza_kw)}  # API expects NORD, CNOR, ...
 
     async def _async_update_data(self) -> dict[str, Any]:
         session = async_get_clientsession(self.hass)

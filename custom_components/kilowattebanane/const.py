@@ -9,15 +9,15 @@ UPDATE_INTERVAL_MINUTES = 15
 LOCAL_REFRESH_MINUTES = 1
 
 ZONES = {
-    "NORD": "Nord",
-    "CNOR": "Centro-Nord",
-    "CSUD": "Centro-Sud",
-    "SUD": "Sud",
-    "SICI": "Sicilia",
-    "SARD": "Sardegna",
-    "CALA": "Calabria",
+    "nord": "Nord",
+    "cnor": "Centro-Nord",
+    "csud": "Centro-Sud",
+    "sud": "Sud",
+    "sici": "Sicilia",
+    "sard": "Sardegna",
+    "cala": "Calabria",
 }
-DEFAULT_ZONE = "NORD"
+DEFAULT_ZONE = "nord"
 
 CLIENTI = {
     "domestico_residente": "Domestico residente",

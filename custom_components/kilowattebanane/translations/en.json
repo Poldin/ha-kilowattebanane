@@ -72,13 +72,13 @@
   "selector": {
     "zone": {
       "options": {
-        "NORD": "North",
-        "CNOR": "Centre-North",
-        "CSUD": "Centre-South",
-        "SUD": "South",
-        "SICI": "Sicily",
-        "SARD": "Sardinia",
-        "CALA": "Calabria"
+        "nord": "North",
+        "cnor": "Centre-North",
+        "csud": "Centre-South",
+        "sud": "South",
+        "sici": "Sicily",
+        "sard": "Sardinia",
+        "cala": "Calabria"
       }
     },
     "cliente": {

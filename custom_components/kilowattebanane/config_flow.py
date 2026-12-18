@@ -175,7 +175,7 @@ class KwbConfigFlow(ConfigFlow, domain=DOMAIN):
             async with session.get(
                 API_URL,
                 params={
-                    "zone": self._data.get(CONF_ZONE, DEFAULT_ZONE),
+                    "zone": str(self._data.get(CONF_ZONE, DEFAULT_ZONE)).upper(),
                     "cliente": self._data.get(CONF_CLIENTE, DEFAULT_CLIENTE),
                     "potenza_kw": str(self._data.get(CONF_POTENZA_KW, DEFAULT_POTENZA_KW)),
                     "cod_offerta": cod,
