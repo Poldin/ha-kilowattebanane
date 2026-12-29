@@ -228,7 +228,6 @@ class KwbConfigFlow(ConfigFlow, domain=DOMAIN):
             if not errors:
                 data = {**self._data, **user_input}
                 zone = data.get(CONF_ZONE, DEFAULT_ZONE)
-                await self.async_set_unique_id(f"{zone}_{data.get(CONF_CLIENTE, DEFAULT_CLIENTE)}_{data.get(CONF_TARIFF_TYPE)}")
                 return self.async_create_entry(
                     title=f"Kilowatt e Banane ({ZONES.get(zone, zone)})", data=data
                 )
